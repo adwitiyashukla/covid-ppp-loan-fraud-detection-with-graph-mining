@@ -1,0 +1,177 @@
+[paths]
+raw = "data/raw"
+clean = "data/clean"
+results = "results"
+charts = "charts"
+temp = "data/tmp"
+
+[run]
+seed = 42
+threads = 4
+memory_limit = "1500MB"
+
+[sources]
+ppp_base = "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/"
+dictionary = "ppp-data-dictionary.xlsx"
+ppp_files = [
+    "public_150k_plus_240930.csv",
+    "public_up_to_150k_1_240930.csv",
+    "public_up_to_150k_2_240930.csv",
+    "public_up_to_150k_3_240930.csv",
+    "public_up_to_150k_4_240930.csv",
+    "public_up_to_150k_5_240930.csv",
+    "public_up_to_150k_6_240930.csv",
+    "public_up_to_150k_7_240930.csv",
+    "public_up_to_150k_8_240930.csv",
+    "public_up_to_150k_9_240930.csv",
+    "public_up_to_150k_10_240930.csv",
+    "public_up_to_150k_11_240930.csv",
+    "public_up_to_150k_12_240930.csv",
+]
+cbp = "https://www2.census.gov/programs-surveys/cbp/datasets/2019/cbp19co.zip"
+nonemployer = "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2019/historical-datasets/nonemp19co.zip"
+saipe = "https://www2.census.gov/programs-surveys/saipe/datasets/2019/2019-state-and-county/est19all.xls"
+population = "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/asrh/cc-est2019-alldata.csv"
+counties = "https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt"
+ncua = "https://ncua.gov/files/publications/analysis/call-report-data-2020-12.zip"
+fdic = "https://api.fdic.gov/banks/institutions"
+fdic_page = 10000
+retries = 5
+timeout = 120
+
+[program]
+round1 = [2020-04-03, 2020-04-16]
+round2 = [2020-04-27, 2020-08-08]
+round3 = [2021-01-11, 2021-05-31]
+last_date = 2021-06-30
+eligible_by = 2020-02-15
+annual_pay_cap = 100000
+multiple = 2.5
+multiple_naics72_second = 3.5
+max_first = 10000000
+max_second = 2000000
+
+[normalize]
+units = ["APT", "APARTMENT", "UNIT", "STE", "SUITE", "RM", "ROOM", "FL", "FLOOR", "BLDG", "BUILDING", "LOT", "SPC", "SPACE", "TRLR", "DEPT", "OFC", "OFFICE"]
+county_drop = ["COUNTY", "PARISH", "BOROUGH", "CENSUS AREA", "CITY AND BOROUGH", "MUNICIPALITY", "MUNICIPIO", "ISLAND"]
+
+[normalize.suffixes]
+STREET = "ST"
+AVENUE = "AVE"
+AV = "AVE"
+ROAD = "RD"
+DRIVE = "DR"
+BOULEVARD = "BLVD"
+LANE = "LN"
+COURT = "CT"
+PLACE = "PL"
+PARKWAY = "PKWY"
+HIGHWAY = "HWY"
+CIRCLE = "CIR"
+TERRACE = "TER"
+TRAIL = "TRL"
+SQUARE = "SQ"
+EXPRESSWAY = "EXPY"
+FREEWAY = "FWY"
+PIKE = "PIKE"
+TURNPIKE = "TPKE"
+CENTER = "CTR"
+PLAZA = "PLZ"
+NORTH = "N"
+SOUTH = "S"
+EAST = "E"
+WEST = "W"
+NORTHEAST = "NE"
+NORTHWEST = "NW"
+SOUTHEAST = "SE"
+SOUTHWEST = "SW"
+
+[lenders]
+top_check = 50
+credit_union_words = ["CREDIT UNION", "FCU", "FEDERAL CU", "CU"]
+community_words = ["CDFI", "COMMUNITY DEVELOPMENT", "DEVELOPMENT CORPORATION", "DEVELOPMENT CORP", "LOAN FUND", "COMMUNITY CAPITAL", "COMMUNITY LOAN", "MICROLOAN", "ECONOMIC DEVELOPMENT", "CDC"]
+bank_words = ["BANK", "BANCORP", "BANKING", "SAVINGS", "TRUST COMPANY", "TRUST CO", "NA", "NATIONAL ASSOCIATION", "FSB", "SSB"]
+fintech = [
+    { name = "Prestamos CDFI, LLC", note = "nonbank CDFI that lent through an online partner, GKM 2023 fintech list" },
+    { name = "Harvest Small Business Finance, LLC", note = "nonbank SBA lender, GKM 2023 fintech list" },
+    { name = "Capital Plus Financial, LLC", note = "nonbank CDFI that lent through an online partner, GKM 2023 fintech list" },
+    { name = "Benworth Capital", note = "nonbank lender, GKM 2023 fintech list" },
+    { name = "Fountainhead SBF LLC", note = "nonbank SBA lender, GKM 2023 fintech list" },
+    { name = "Kabbage, Inc.", note = "online small business lender, GKM 2023 fintech list" },
+    { name = "Itria Ventures LLC", note = "nonbank lender, GKM 2023 fintech list" },
+    { name = "Readycap Lending, LLC", note = "nonbank SBA lender, GKM 2023 fintech list" },
+    { name = "Square Capital, LLC", note = "lending arm of a payments company, GKM 2023 fintech list" },
+    { name = "MBE Capital Partners", note = "nonbank lender, GKM 2023 fintech list" },
+    { name = "DreamSpring", note = "nonbank CDFI, GKM 2023 fintech list" },
+    { name = "Newtek Small Business Finance, Inc.", note = "nonbank SBA lender, GKM 2023 fintech list" },
+    { name = "American Lending Center", note = "nonbank SBA lender, GKM 2023 fintech list" },
+    { name = "Intuit Financing Inc.", note = "lending arm of QuickBooks, GKM 2023 fintech list" },
+    { name = "FC Marketplace, LLC (dba Funding Circle)", note = "online lender, GKM 2023 fintech list" },
+    { name = "BSD Capital, LLC dba Lendistry", note = "CDFI that calls itself a fintech and took PPP applications online, my own call" },
+    { name = "Fundbox, Inc.", note = "online small business lender, my own call" },
+    { name = "Bluevine Capital Inc.", note = "online small business lender, my own call" },
+]
+partner_bank = [
+    { name = "Cross River Bank", note = "bank behind many online lenders, GKM 2023 fintech list" },
+    { name = "Celtic Bank Corporation", note = "bank behind many online lenders, GKM 2023 fintech list" },
+    { name = "WebBank", note = "bank behind many online lenders, GKM 2023 fintech list" },
+    { name = "Legacy Bank", state = "OK", note = "GKM 2023 fintech list, most of its loans came in 2021" },
+    { name = "Customers Bank", note = "Kabbage lent through it in 2020 per the Kabbage PPP report, GKM call it traditional" },
+]
+
+[flags]
+one_person_types = ["Sole Proprietorship", "Self-Employed Individuals", "Independent Contractors"]
+one_person_max = 20833
+one_person_tolerance = 5
+pay_cap_slack = 0.5
+shared_address_min = 5
+too_new_ages = ["Startup, Loan Funds will Open Business", "New Business or 2 years or less"]
+too_new_min_amount = 150000
+county_excess_quantile = 0.99
+county_excess_min_loans = 20
+county_skip_sectors = ["11", "92", "99"]
+cap_tolerance = 1
+min_group = 10
+
+[flags.weights]
+pay_per_job = 2
+one_person_max = 0.5
+shared_address = 2
+duplicate_borrower = 2
+too_new = 1
+county_excess = 1
+cap_hugging = 1
+
+[anomaly]
+sample_rows = 200000
+trees = 200
+chunk_rows = 500000
+top_shares = [0.01, 0.05, 0.10]
+
+[graph]
+big_component = 10
+networkx_top = 20
+
+[fintech]
+outcome = ["pay_per_job", "shared_address", "duplicate_borrower", "too_new", "county_excess", "cap_hugging"]
+logit_rows = 300000
+top_fintech = 5
+lender_min_loans = 1000
+fdr = 0.05
+tol = 1e-8
+max_iter = 200
+
+[forgive]
+full_ratio = 0.99
+final_status = ["Paid in Full", "Charged Off"]
+valid_start = 2020-07-20
+train_rows = 2000000
+logit_rows = 1000000
+contrib_rows = 50000
+learning_rate = 0.05
+num_leaves = 63
+min_data_in_leaf = 200
+rounds = 3000
+early_stopping = 100
+quantiles = 5
+bins = 10
